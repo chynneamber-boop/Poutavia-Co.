@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poutavia Co.</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #d8e2cf;
+      color: #2f3e2f;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0 10px;
+    }
+
+    .logo img {
+      width: 280px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    nav {
+      background-color: #b7c8a7;
+      padding: 10px 0;
+      text-align: center;
+    }
+
+    nav a {
+      color: #2f3e2f;
+      text-decoration: none;
+      margin: 0 25px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin: 35px auto;
+      width: 80%;
+      max-width: 900px;
+    }
+
+    h2 {
+      font-family: "Allura", cursive;
+      font-size: 38px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* PRODUCTS */
+    .products {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .product-card {
+      background-size: cover;
+      background-position: center;
+      width: 250px;
+      height: 250px;
+      border-radius: 15px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.4);
+    }
+
+    .product-card h3 {
+      position: relative;
+      font-family: "Allura", cursive;
+      font-size: 38px;
+      color: #2f3e2f;
+      text-align: center;
+      z-index: 1;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      background: white;
+      width: 700px;
+      height: 350px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .modal-left {
+      width: 45%;
+      height: 100%;
+      background-color: #f2f2f2;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .modal-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .modal-right {
+      width: 50%;
+      text-align: center;
+    }
+
+    .modal-right h3 {
+      font-family: "Allura", cursive;
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .modal-right p {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .price-box {
+      background: white;
+      border: 2px solid #b7c8a7;
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .order-btn {
+      background-color: #8aa78a;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .order-btn:hover {
+      background-color: #6d896d;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      font-size: 28px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    /* WHITE BOX SECTIONS */
+    .white-box {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 30px;
+    }
+
+    /* CONTACT US */
+    .contact-box {
+      background: white;
+      border-radius: 25px;
+      width: 50%;
+      margin: 0 auto;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      padding: 25px 0;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      nav a {
+        margin: 0 12px;
+        font-size: 16px;
+      }
+
+      .product-card {
+        width: 200px;
+        height: 200px;
+      }
+
+      .modal-content {
+        width: 90%;
+        height: auto;
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      .modal-left, .modal-right {
+        width: 100%;
+        height: auto;
+      }
+
+      .modal-left img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+      }
+
+      .modal-right h3 {
+        font-size: 36px;
+      }
+
+      .modal-right p {
+        font-size: 16px;
+      }
+
+      .contact-box {
+        width: 80%;
+        padding: 20px;
+      }
+
+      section {
+        width: 90%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .logo img {
+        width: 200px;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 5px 10px;
+        font-size: 14px;
+      }
+
+      .product-card {
+        width: 160px;
+        height: 160px;
+      }
+
+      .product-card h3 {
+        font-size: 28px;
+      }
+
+      .white-box {
+        padding: 25px;
+      }
+
+      h2 {
+        font-size: 32px;
+      }
+
+      .modal-right h3 {
+        font-size: 32px;
+      }
+
+      .modal-right p {
+        font-size: 15px;
+      }
+
+      footer {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="POUTAVIA LOGO.png" alt="Poutavia Logo">
+    </div>
+
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#instructions">Usage & Packaging</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <h2>Our Products</h2>
+    <div class="products">
+      <div class="product-card" style="background-image: url('roselette pout.jpg');" onclick="openModal('roselette')">
+        <div class="overlay"></div>
+        <h3>Roselette Pout</h3>
+      </div>
+      <div class="product-card" style="background-image: url('citripout.jpg');" onclick="openModal('citripout')">
+        <div class="overlay"></div>
+        <h3>Citripout</h3>
+      </div>
+      <div class="product-card" style="background-image: url('honeylav pout.jpg');" onclick="openModal('honeylav')">
+        <div class="overlay"></div>
+        <h3>Honeylav Pout</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- USAGE -->
+  <section id="instructions">
+    <h2>Usage & Packaging Instructions</h2>
+    <div class="white-box">
+      <ul>
+        <li>The packaging is a cardboard tube wrapped in plantable seed paper—please keep it dry and away from water.</li>
+        <li>After finishing the lip balm, the tube can be planted. Do not remove the label, as it contains the plantable seed sheet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Us</h2>
+    <div class="white-box">
+      <p>Poutavia Co. is a business that makes lip cosmetics, mainly lip balms with different scents. The company values the environment, so it uses eco-friendly packaging, safe ingredients, and containers that can be planted rather than discarded after use. The company’s products are made to be convenient, nice-looking, and nature-friendly, so people can enjoy beauty products while also helping in lessening the environmental impact.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-box">
+      <p><strong>Email:</strong> poutaviaco@gmail.com</p>
+      <p><strong>Instagram:</strong> <a href="https://www.instagram.com/poutavia_co/" target="_blank">@poutavia_co</a></p>
+      <p><strong>Facebook:</strong> <a href="https://www.facebook.com/share/16TJbN8bFZ/" target="_blank">Poutavia Co. Facebook Page</a></p>
+      <p><strong>Phone:</strong> 0912-345-6789</p>
+      <p><strong>Address:</strong> Bacolod City, Philippines</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Poutavia Co. All rights reserved.</p>
+  </footer>
+
+  <!-- PRODUCT MODALS -->
+  <div id="roselette-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('roselette')">&times;</span>
+      <div class="modal-left">
+        <img src="roselette.jpg" alt="Roselette Pout">
+      </div>
+      <div class="modal-right">
+        <h3>Roselette Pout</h3>
+        <p>A lip balm with rose scent.</p>
+        <div class="price-box">₱199</div><br>
+        <button class="order-btn" onclick="window.open('order.html?product=roselette', '_blank')">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="citripout-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('citripout')">&times;</span>
+      <div class="modal-left">
+        <img src="citri.jpg" alt="Citripout">
+      </div>
+      <div class="modal-right">
+        <h3>Citripout</h3>
+        <p>A lip balm with orange scent.</p>
+        <div class="price-box">₱199</div><br>
+        <button class="order-btn" onclick="window.open('order.html?product=citripout', '_blank')">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="honeylav-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('honeylav')">&times;</span>
+      <div class="modal-left">
+        <img src="honeylav.jpg" alt="HoneyLav Pout">
+      </div>
+      <div class="modal-right">
+        <h3>Honeylav Pout</h3>
+        <p>A lip balm with honey and lavender scent.</p>
+        <div class="price-box">₱199</div><br>
+        <button class="order-btn" onclick="window.open('order.html?product=honeylav', '_blank')">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.querySelectorAll(".modal").forEach(modal => modal.style.display = "none");
+      const modal = document.getElementById(id + "-modal");
+      modal.style.display = "flex";
+      modal.style.zIndex = "1000";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id + "-modal").style.display = "none";
+    }
+
+    window.onclick = function(e) {
+      document.querySelectorAll(".modal").forEach(modal => {
+        if (e.target == modal) modal.style.display = "none";
+      });
+    };
+  </script>
+</body>
+</html>
